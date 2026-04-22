@@ -1,0 +1,489 @@
+/* ==========================================================================
+   KSIĘGA ZAKLĘĆ STYLÓW (CSS)
+   Motyw: Mroczne Fantasy / Magia / RPG
+   ========================================================================== */
+
+/* --- ZMIENNE MAGICZNE (ROOT) --- */
+:root {
+    /* Paleta Kolorów */
+    --color-void: #0a0a0f; /* Głębia tła */
+    --color-abyss: #13111c;
+    --color-gold: #d4af37;
+    --color-gold-dim: #8b7322;
+    --color-parchment: #f0e6d2;
+    --color-blood: #8a0303;
+    --color-mana: #005fcc;
+    --color-mana-glow: #00aaff;
+    --color-stamina: #1b5e20;
+    --color-glass-bg: rgba(20, 15, 30, 0.6);
+    --color-glass-border: rgba(212, 175, 55, 0.3);
+    
+    /* Typografia */
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'MedievalSharp', cursive;
+
+    /* Cienie i Poświaty */
+    --glow-gold: 0 0 15px rgba(212, 175, 55, 0.6);
+    --glow-mana: 0 0 20px rgba(0, 170, 255, 0.8);
+    --shadow-deep: 0 10px 30px rgba(0, 0, 0, 0.8);
+    
+    /* Animacje */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --- RESET & BAZA --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-void);
+    color: var(--color-parchment);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+    position: relative;
+    /* Niestandardowy, stylizowany scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold-dim) var(--color-void);
+}
+
+body::-webkit-scrollbar {
+    width: 10px;
+}
+body::-webkit-scrollbar-track {
+    background: var(--color-void);
+}
+body::-webkit-scrollbar-thumb {
+    background-color: var(--color-gold-dim);
+    border-radius: 5px;
+    border: 1px solid var(--color-gold);
+}
+
+/* --- TŁO I EFEKTY --- */
+.mystic-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 50%, var(--color-abyss) 0%, var(--color-void) 100%);
+    z-index: -10;
+}
+
+/* Magiczny Pył (Cząsteczki stworzone cieniami) */
+.magic-dust {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    z-index: -5;
+    border-radius: 50%;
+}
+
+.layer-1 {
+    /* Generowanie wielokrotnych cieni symulujących gwiazdy/pył */
+    box-shadow: 10vw 20vh var(--color-gold), 30vw 80vh var(--color-mana-glow), 
+                80vw 10vh var(--color-gold), 50vw 50vh var(--color-mana-glow),
+                90vw 90vh var(--color-gold), 20vw 40vh var(--color-mana-glow),
+                70vw 70vh var(--color-gold);
+    animation: drift-up 60s linear infinite;
+}
+
+.layer-2 {
+    width: 3px;
+    height: 3px;
+    box-shadow: 15vw 15vh var(--color-gold), 40vw 60vh var(--color-mana-glow), 
+                85vw 25vh var(--color-gold), 60vw 85vh var(--color-mana-glow);
+    animation: drift-up 45s linear infinite;
+    opacity: 0.7;
+}
+
+.layer-3 {
+    width: 4px;
+    height: 4px;
+    box-shadow: 25vw 85vh var(--color-gold), 75vw 45vh var(--color-mana-glow), 
+                45vw 15vh var(--color-gold);
+    animation: drift-up 30s linear infinite;
+    opacity: 0.5;
+    filter: blur(1px);
+}
+
+/* --- UKŁAD GŁÓWNY --- */
+.realm-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    z-index: 1;
+    animation: fade-in-up 1.5s ease-out;
+}
+
+/* Wspólna klasa dla szklanych paneli */
+.glass-panel {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-glass-border);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: var(--shadow-deep);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Element ozdobny na rogach paneli */
+.glass-panel::before, .glass-panel::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-gold);
+    opacity: 0.5;
+    transition: var(--transition-smooth);
+}
+
+.glass-panel::before {
+    top: 5px; left: 5px;
+    border-right: none; border-bottom: none;
+}
+.glass-panel::after {
+    bottom: 5px; right: 5px;
+    border-left: none; border-top: none;
+}
+.glass-panel:hover::before, .glass-panel:hover::after {
+    opacity: 1;
+    width: 30px; height: 30px;
+    box-shadow: inset 5px 5px 10px rgba(212, 175, 55, 0.2);
+}
+
+/* --- SEKCJA: PROFIL --- */
+.character-profile {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
+    animation: levitate 4s ease-in-out infinite;
+}
+
+.avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--color-gold);
+    box-shadow: var(--glow-gold);
+    position: relative;
+    z-index: 2;
+}
+
+.avatar-frame {
+    position: absolute;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
+    border: 1px dashed var(--color-gold-dim);
+    border-radius: 50%;
+    animation: rotate-slow 20s linear infinite;
+    z-index: 1;
+}
+
+.glowing-rune {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-abyss);
+    color: var(--color-mana-glow);
+    border: 1px solid var(--color-gold);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    z-index: 3;
+    box-shadow: var(--glow-mana);
+}
+
+.character-name {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--color-gold);
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.character-title {
+    font-size: 1.1rem;
+    color: #a0a0a0;
+    margin-bottom: 20px;
+    font-style: italic;
+    border-bottom: 1px solid var(--color-glass-border);
+    padding-bottom: 10px;
+    width: 80%;
+}
+
+.character-lore {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #dcdcdc;
+    text-align: center;
+}
+
+/* --- SEKCJA: STATYSTYKI --- */
+.section-title {
+    font-family: var(--font-heading);
+    color: var(--color-gold);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.stat-bar-container {
+    margin-bottom: 15px;
+}
+
+.stat-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-track {
+    width: 100%;
+    height: 12px;
+    background-color: rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--color-gold-dim);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.stat-fill {
+    height: 100%;
+    border-radius: 5px;
+    position: relative;
+    /* Pasek ładowania z gradientem i animacją prążków */
+    background-size: 20px 20px;
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+    animation: move-stripes 2s linear infinite;
+}
+
+.stat-fill.health { width: 100%; background-color: var(--color-blood); box-shadow: 0 0 10px var(--color-blood); }
+.stat-fill.mana { width: 85%; background-color: var(--color-mana); box-shadow: 0 0 10px var(--color-mana); }
+.stat-fill.stamina { width: 30%; background-color: var(--color-stamina); box-shadow: 0 0 10px var(--color-stamina); }
+
+/* --- SEKCJA: LINKI (ZWROJE) --- */
+.grimoire-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.magic-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 25px;
+    background: linear-gradient(90deg, rgba(20, 15, 30, 0.8) 0%, rgba(40, 30, 50, 0.8) 100%);
+    border: 1px solid var(--color-gold-dim);
+    border-radius: 8px;
+    color: var(--color-parchment);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+/* Błysk przy najechaniu na link */
+.magic-link::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.magic-link:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: var(--color-gold);
+    box-shadow: var(--glow-gold), inset 0 0 20px rgba(212, 175, 55, 0.1);
+    color: white;
+}
+
+.magic-link:hover::before {
+    left: 200%;
+}
+
+.link-icon {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+}
+
+.link-rune {
+    font-size: 1.2rem;
+    color: var(--color-gold-dim);
+    transition: var(--transition-smooth);
+}
+
+.magic-link:hover .link-rune {
+    color: var(--color-mana-glow);
+    transform: rotate(180deg);
+    text-shadow: var(--glow-mana);
+}
+
+/* Specjalny, wyróżniony link */
+.highlight-link {
+    background: linear-gradient(90deg, rgba(138, 3, 3, 0.6) 0%, rgba(20, 15, 30, 0.8) 100%);
+    border-color: #ff4040;
+    animation: pulse-border 2s infinite;
+}
+
+/* --- SEKCJA: EKWIPUNEK --- */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    justify-items: center;
+}
+
+.inventory-slot {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid var(--color-gold-dim);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: help;
+    transition: var(--transition-smooth);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.inventory-slot:hover {
+    border-color: var(--color-gold);
+    background: rgba(212, 175, 55, 0.1);
+    transform: scale(1.1);
+}
+
+/* Tooltip (Dymek informacyjny) robiony czystym CSS */
+.tooltip {
+    position: relative;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(10, 10, 15, 0.95);
+    color: var(--color-gold);
+    padding: 8px 12px;
+    border: 1px solid var(--color-gold-dim);
+    border-radius: 5px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    pointer-events: none;
+    z-index: 100;
+    font-family: var(--font-body);
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* --- FOOTER --- */
+.realm-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #666;
+    opacity: 0.8;
+}
+
+.footer-ornament {
+    color: var(--color-gold-dim);
+    margin-top: 10px;
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+}
+
+/* ==========================================================================
+   KSIĘGA ANIMACJI (@KEYFRAMES)
+   ========================================================================== */
+
+@keyframes drift-up {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100vh); }
+}
+
+@keyframes levitate {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes rotate-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes move-stripes {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 0; }
+}
+
+@keyframes pulse-border {
+    0% { box-shadow: 0 0 0 0 rgba(255, 64, 64, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 64, 64, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 64, 64, 0); }
+}
+
+@keyframes fade-in-up {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- MEDIA QUERIES (Dostosowanie do smartfonów) --- */
+@media (max-width: 480px) {
+    .character-name { font-size: 1.8rem; }
+    .character-title { font-size: 1rem; }
+    .magic-link { padding: 15px 20px; font-size: 1rem; }
+    .inventory-grid { grid-template-columns: repeat(2, 1fr); }
+}
